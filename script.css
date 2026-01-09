@@ -1,0 +1,67 @@
+const { pinyin } = pinyinPro; // Sử dụng thư viện pinyin-pro
+
+const data = [
+    {h:"护照", p:"hùzhào", v:"Hộ chiếu"},
+    {h:"机票", p:"jīpiào", v:"Vé máy bay"},
+    {h:"换钱", p:"huànqián", v:"Đổi tiền"},
+    {h:"酒店", p:"jiǔdiàn", v:"Khách sạn"},
+    {h:"餐厅", p:"cāntīng", v:"Nhà hàng"}
+];
+
+let canSpeak = false;
+
+function speak(text) {
+    if (!window.speechSynthesis) return;
+    window.speechSynthesis.cancel();
+    const msg = new SpeechSynthesisUtterance(text);
+    msg.lang = 'zh-CN';
+    msg.rate = 0.8;
+    window.speechSynthesis.speak(msg);
+}
+
+function next() {
+    if (!canSpeak) { speak(""); canSpeak = true; }
+    const item = data[Math.floor(Math.random() * data.length)];
+    updateUI(item.h, item.p, item.v);
+}
+
+function updateUI(h, p, v) {
+    document.getElementById('hz').innerText = h;
+    document.getElementById('py').innerText = p;
+    document.getElementById('vn').innerText = v;
+    document.getElementById('details').classList.add('hidden');
+}
+
+function showAnswer() {
+    document.getElementById('details').classList.remove('hidden');
+    speak(document.getElementById('hz').innerText);
+}
+
+async function translateText() {
+    const input = document.getElementById('search-input').value;
+    if (!input) return;
+
+    const hzEl = document.getElementById('hz');
+    const loadEl = document.getElementById('loading');
+    
+    hzEl.innerText = "";
+    loadEl.classList.remove('hidden');
+
+    try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(input)}&langpair=vi|zh-CN`);
+        const result = await res.json();
+        const translatedText = result.responseData.translatedText;
+
+        // TỰ ĐỘNG TẠO PINYIN TỪ CHỮ HÁN VỪA DỊCH
+        const generatedPinyin = pinyin(translatedText); 
+
+        updateUI(translatedText, generatedPinyin, input);
+        showAnswer();
+    } catch (error) {
+        alert("Lỗi kết nối!");
+    } finally {
+        loadEl.classList.add('hidden');
+    }
+}
+
+window.onload = next;

@@ -1,0 +1,70 @@
+:root {
+    --primary: #00d2ff;
+    --glass: rgba(255, 255, 255, 0.15);
+}
+
+body { 
+    margin: 0; background: #000; overflow: hidden;
+    font-family: -apple-system, sans-serif;
+    display: flex; justify-content: center; align-items: center;
+    height: 100vh; height: -webkit-fill-available;
+}
+
+/* Hiệu ứng Galaxy */
+.stars, .twinkling {
+    position: absolute; top: 0; left: 0; right: 0; bottom: 0; width: 100%; height: 100%; display: block;
+}
+.stars {
+    background: #000 url(https://www.script-tutorials.com/demos/259/images/stars.png) repeat top center;
+    z-index: 0;
+}
+.twinkling {
+    background: transparent url(https://www.script-tutorials.com/demos/259/images/twinkling.png) repeat top center;
+    z-index: 1; animation: move-twink-back 200s linear infinite;
+}
+@keyframes move-twink-back {
+    from { background-position: 0 0; }
+    to { background-position: -10000px 5000px; }
+}
+
+.app-container { position: relative; z-index: 2; width: 90%; max-width: 400px; text-align: center; }
+
+/* Thẻ Glassmorphism */
+.card {
+    background: var(--glass); backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.2);
+    padding: 40px 20px; border-radius: 30px;
+    margin-bottom: 20px; min-height: 280px;
+    display: flex; flex-direction: column; justify-content: center;
+}
+
+.search-box { display: flex; gap: 8px; margin-bottom: 20px; }
+.search-box input { 
+    flex: 1; padding: 12px; border-radius: 12px; border: none; 
+    background: rgba(255,255,255,0.2); color: white; outline: none;
+}
+.search-box input::placeholder { color: #ccc; }
+.search-box button { background: var(--primary); color: white; border-radius: 12px; border: none; font-weight: bold; padding: 0 20px; }
+
+h1 { font-size: 70px; margin: 0; color: #fff; text-shadow: 0 0 20px var(--primary); }
+.pinyin { font-size: 26px; color: var(--primary); margin: 15px 0 5px; font-weight: 600; }
+.meaning { font-size: 22px; color: #eee; }
+
+.hidden { visibility: hidden; opacity: 0; }
+.details { transition: 0.3s; }
+
+.btn-group { display: flex; flex-direction: column; gap: 12px; }
+button { 
+    padding: 18px; border-radius: 15px; font-size: 18px; font-weight: bold; border: none; 
+    cursor: pointer; touch-action: manipulation; transition: 0.2s;
+}
+.btn-next { background: #6c5ce7; color: white; }
+.btn-show { background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.3); }
+button:active { transform: scale(0.95); }
+
+.loader {
+    border: 4px solid #f3f3f3; border-top: 4px solid var(--primary);
+    border-radius: 50%; width: 40px; height: 40px; animation: spin 1s linear infinite; margin: auto;
+}
+@keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
